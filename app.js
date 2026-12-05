@@ -1,6 +1,7 @@
 const formulario = document.querySelector("#formulario-tarea");
 const campoNuevaTarea = document.querySelector("#nueva-tarea");
 const listaTareas = document.querySelector("#lista-tareas");
+const contadorTareas = document.querySelector("#contador-tareas");
 
 const CLAVE_TAREAS = "tareas";
 
@@ -47,6 +48,17 @@ function guardarTareas() {
     );
 }
 
+function actualizarContador() {
+    const total = tareas.length;
+    const completadas = tareas.filter(function (tarea) {
+        return tarea.completada;
+    }).length;
+    const pendientes = total - completadas;
+
+    contadorTareas.textContent =
+        `Total: ${total} · Pendientes: ${pendientes} · Completadas: ${completadas}`;
+}
+
 function eliminarTarea(posicion) {
     tareas.splice(posicion, 1);
 
@@ -87,6 +99,7 @@ function crearElementoTarea(tarea, posicion) {
         );
 
         guardarTareas();
+        actualizarContador();
     });
 
     const botonEliminar = document.createElement("button");
@@ -118,6 +131,8 @@ function mostrarTareas() {
 
         listaTareas.appendChild(elementoTarea);
     });
+
+    actualizarContador();
 }
 
 formulario.addEventListener("submit", function (evento) {
